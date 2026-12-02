@@ -29,8 +29,11 @@ type GoogleLoginBody = z.infer<typeof googleLoginSchema>;
  * The HTTP side of the session: what comes in the body and the cookies, and
  * what goes back in them. The flow itself is AuthService's. Public: these
  * routes are how a browser without a valid access token gets one.
+ *
+ * At the root, without a prefix: the hub's proxy already puts every route of
+ * this service under /api/auth, so the browser calls /api/auth/google.
  */
-@Controller("auth")
+@Controller()
 @Public()
 export class AuthController {
   constructor(private readonly authService: AuthService) {}

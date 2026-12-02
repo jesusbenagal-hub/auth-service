@@ -11,7 +11,7 @@ import { PrismaService } from "../src/prisma/prisma.service.js";
 import { RefreshTokenService } from "../src/tokens/refresh-token.service.js";
 import { createTestApp } from "./create-test-app.js";
 
-describe("POST /auth/logout (e2e)", () => {
+describe("POST /logout (e2e)", () => {
   const email = `logout-${randomUUID()}@example.com`;
 
   let app: NestFastifyApplication;
@@ -33,7 +33,7 @@ describe("POST /auth/logout (e2e)", () => {
   function logOut(token?: string) {
     return app.inject({
       method: "POST",
-      url: "/auth/logout",
+      url: "/logout",
       cookies: token === undefined ? {} : { [REFRESH_TOKEN_COOKIE]: token },
     });
   }
@@ -43,7 +43,7 @@ describe("POST /auth/logout (e2e)", () => {
     // A rotation first, so the family has more than one token.
     const refreshed = await app.inject({
       method: "POST",
-      url: "/auth/refresh",
+      url: "/refresh",
       cookies: { [REFRESH_TOKEN_COOKIE]: firstToken },
     });
     const secondToken =
@@ -55,7 +55,7 @@ describe("POST /auth/logout (e2e)", () => {
     expect(response.statusCode).toBe(204);
     const afterLogout = await app.inject({
       method: "POST",
-      url: "/auth/refresh",
+      url: "/refresh",
       cookies: { [REFRESH_TOKEN_COOKIE]: secondToken },
     });
     expect(afterLogout.statusCode).toBe(401);

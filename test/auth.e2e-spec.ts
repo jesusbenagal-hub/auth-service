@@ -21,7 +21,7 @@ import {
 } from "../src/tokens/refresh-token.service.js";
 import { createTestApp } from "./create-test-app.js";
 
-describe("POST /auth/google (e2e)", () => {
+describe("POST /google (e2e)", () => {
   describe("with the real Google verifier", () => {
     let app: NestFastifyApplication;
 
@@ -36,7 +36,7 @@ describe("POST /auth/google (e2e)", () => {
     it("answers 400 without a credential", async () => {
       const response = await app.inject({
         method: "POST",
-        url: "/auth/google",
+        url: "/google",
         payload: {},
       });
 
@@ -46,7 +46,7 @@ describe("POST /auth/google (e2e)", () => {
     it("answers 401 when the credential isn't a Google id_token", async () => {
       const response = await app.inject({
         method: "POST",
-        url: "/auth/google",
+        url: "/google",
         payload: { credential: "not-a-jwt" },
       });
 
@@ -123,7 +123,7 @@ describe("POST /auth/google (e2e)", () => {
     function signIn(credential: string) {
       return app.inject({
         method: "POST",
-        url: "/auth/google",
+        url: "/google",
         payload: { credential },
       });
     }

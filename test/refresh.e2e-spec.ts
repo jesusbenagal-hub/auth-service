@@ -15,7 +15,7 @@ import {
 } from "../src/tokens/refresh-token.service.js";
 import { createTestApp } from "./create-test-app.js";
 
-describe("POST /auth/refresh (e2e)", () => {
+describe("POST /refresh (e2e)", () => {
   const runId = randomUUID();
   const appId = `e2e-${runId}`;
   const email = `refresh-${runId}@example.com`;
@@ -51,7 +51,7 @@ describe("POST /auth/refresh (e2e)", () => {
   function refresh(token?: string) {
     return app.inject({
       method: "POST",
-      url: "/auth/refresh",
+      url: "/refresh",
       cookies: token === undefined ? {} : { [REFRESH_TOKEN_COOKIE]: token },
     });
   }
