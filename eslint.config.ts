@@ -131,10 +131,11 @@ export default defineConfig(
           prefix: ["is", "has", "can", "should"],
         },
         // Names that come from outside: environment variables (`DATABASE_URL`)
-        // and JWT claims (`email_verified`, `hub_admin`).
+        // and JWT claims (`email_verified`, `hub_admin`); and the keys of an
+        // `as const` object used as an enum (`AppRole.Admin`), as in the hub.
         {
           selector: ["objectLiteralProperty", "typeProperty"],
-          format: ["camelCase", "UPPER_CASE", "snake_case"],
+          format: ["camelCase", "UPPER_CASE", "snake_case", "PascalCase"],
         },
         {
           selector: [
@@ -144,6 +145,21 @@ export default defineConfig(
           ],
           modifiers: ["requiresQuotes"],
           format: null,
+        },
+      ],
+    },
+  },
+
+  // In common/, each Nest piece in the folder of its kind. A piece only one
+  // module uses lives flat in that module (docs/convenciones-backend.md).
+  {
+    files: ["src/common/**/*.ts"],
+    rules: {
+      "check-file/folder-match-with-fex": [
+        "error",
+        {
+          "*.guard.{ts,spec.ts}": "**/common/guards/",
+          "*.decorator.{ts,spec.ts}": "**/common/decorators/",
         },
       ],
     },
