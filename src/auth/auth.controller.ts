@@ -1,3 +1,4 @@
+import { Public } from "@jesusbenagal-hub/nest-auth";
 import {
   Body,
   Controller,
@@ -26,9 +27,11 @@ type GoogleLoginBody = z.infer<typeof googleLoginSchema>;
 
 /**
  * The HTTP side of the session: what comes in the body and the cookies, and
- * what goes back in them. The flow itself is AuthService's.
+ * what goes back in them. The flow itself is AuthService's. Public: these
+ * routes are how a browser without a valid access token gets one.
  */
 @Controller("auth")
+@Public()
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 

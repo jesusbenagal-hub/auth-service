@@ -7,8 +7,8 @@ import { SigningKeyService } from "./signing-key.service.js";
 
 /**
  * Our tokens: the signing key and its JWKS, the access JWTs and the refresh
- * tokens. Exported, because logging in issues them and AccessTokenGuard
- * verifies them with our key wherever it is used.
+ * tokens. Exported, because logging in issues them and NestAuthModule
+ * verifies them with our key set (see AppModule).
  */
 @Module({
   controllers: [JwksController],

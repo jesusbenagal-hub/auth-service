@@ -2,3 +2,8 @@ allowBuilds:
   "@prisma/engines": true
   prisma: true
   esbuild: true
+
+# Our own packages install as soon as they are published: the one-day
+# wait (minimumReleaseAge) is for third-party releases.
+minimumReleaseAgeExclude:
+  - "@jesusbenagal-hub/*"

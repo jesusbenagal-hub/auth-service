@@ -1,3 +1,4 @@
+import { Public } from "@jesusbenagal-hub/nest-auth";
 import { Controller, Get, Header } from "@nestjs/common";
 
 import { type Jwks, SigningKeyService } from "./signing-key.service.js";
@@ -7,6 +8,7 @@ import { type Jwks, SigningKeyService } from "./signing-key.service.js";
  * once and cache them, so verifying a token never needs a call to us.
  */
 @Controller(".well-known")
+@Public()
 export class JwksController {
   constructor(private readonly signingKeyService: SigningKeyService) {}
 
